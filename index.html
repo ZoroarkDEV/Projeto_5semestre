@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RitmoSport — moda esportiva para quem leva o treino a sério.">
+  <title>RitmoSport | Vista seu ritmo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-strip">FRETE GRÁTIS ACIMA DE R$ 199 <span>•</span> 3X SEM JUROS EM TODO O SITE</div>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand brand" href="index.html">RITMO<span>SPORT</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <div class="search-wrap mx-lg-auto my-3 my-lg-0"><input id="searchInput" class="form-control" placeholder="Buscar produto..."><span>⌕</span></div>
+        <div class="d-flex gap-2 align-items-center ms-lg-auto">
+          <a class="nav-link staff-link" href="login.html">Área do funcionário</a>
+          <button class="btn cart-button" data-bs-toggle="offcanvas" data-bs-target="#cartPanel">Sacola <span id="cartCount" class="cart-count">0</span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">PERFORMANCE • CONFORTO • ESTILO</span>
+        <h1>VISTA SEU<br><em>RITMO.</em></h1>
+        <p>Roupas técnicas para correr, treinar e superar seus limites. Seu próximo recorde começa aqui.</p>
+        <a href="#produtos" class="btn btn-primary btn-lg px-4">EXPLORAR COLEÇÃO <span>↗</span></a>
+        <div class="hero-note"><b>01 / 06</b><span>COLEÇÃO PERFORMANCE</span></div>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Atletas treinando ao ar livre"></div>
+    </div>
+  </header>
+
+  <section class="benefits"><div class="container"><div class="row g-3">
+    <div class="col-6 col-lg-3"><div class="benefit"><b>↗</b><div><strong>ENVIO RÁPIDO</strong><small>Para todo o Brasil</small></div></div></div>
+    <div class="col-6 col-lg-3"><div class="benefit"><b>↺</b><div><strong>TROCA FÁCIL</strong><small>Em até 30 dias</small></div></div></div>
+    <div class="col-6 col-lg-3"><div class="benefit"><b>▤</b><div><strong>3X SEM JUROS</strong><small>No cartão de crédito</small></div></div></div>
+    <div class="col-6 col-lg-3"><div class="benefit"><b>✓</b><div><strong>COMPRA SEGURA</strong><small>Seus dados protegidos</small></div></div></div>
+  </div></div></section>
+
+  <main id="produtos" class="container product-section">
+    <div class="section-heading"><div><span class="eyebrow dark">ESCOLHA SEU PRÓXIMO PASSO</span><h2>FEITO PARA <em>IR MAIS LONGE.</em></h2></div><span id="productTotal" class="result-count">06 PRODUTOS</span></div>
+    <div class="filter-row" id="filters">
+      <button class="filter active" data-category="Todos">Todos</button>
+      <button class="filter" data-category="Camisetas">Camisetas</button>
+      <button class="filter" data-category="Shorts">Shorts</button>
+      <button class="filter" data-category="Leggings">Leggings</button>
+      <button class="filter" data-category="Jaquetas">Jaquetas</button>
+      <button class="filter" data-category="Acessórios">Acessórios</button>
+    </div>
+    <div class="row g-4" id="productGrid"></div>
+  </main>
+
+  <section class="manifesto"><div class="container"><span class="eyebrow">NOSSO MOVIMENTO</span><h2>O LIMITE É SÓ<br>O <em>COMEÇO.</em></h2><p>Equipamentos pensados para acompanhar cada repetição, cada quilômetro e cada conquista.</p></div></section>
+
+  <footer><div class="container"><div class="row gy-4 align-items-start">
+    <div class="col-lg-5"><a class="brand footer-brand" href="#">RITMO<span>SPORT</span></a><p>Moda esportiva para quem leva o treino a sério.</p></div>
+    <div class="col-6 col-lg-3"><strong>ATENDIMENTO</strong><p>Seg a sex, 9h às 18h<br>contato@ritmosport.com</p></div>
+    <div class="col-6 col-lg-4"><strong>LOJA</strong><p>Av. Paulista, 1000 · São Paulo, SP<br><a href="login.html">Área do funcionário</a></p></div>
+  </div><div class="copyright">© 2026 RitmoSport. Preços e disponibilidade sujeitos a alteração.</div></div></footer>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel">
+    <div class="offcanvas-header"><h5 class="offcanvas-title">SUA SACOLA</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body"><div id="cartItems"></div><div class="cart-summary"><div class="d-flex justify-content-between"><b>Total</b><strong id="cartTotal">R$ 0,00</strong></div><button class="btn btn-primary w-100 mt-3" id="checkoutBtn">FINALIZAR PEDIDO</button><small class="text-muted d-block mt-2">Demonstração acadêmica: o checkout não processa pagamentos.</small></div></div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="liveToast" class="toast"><div class="toast-body" id="toastText">Produto adicionado à sacola.</div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="app.js"></script>
+</body></html>

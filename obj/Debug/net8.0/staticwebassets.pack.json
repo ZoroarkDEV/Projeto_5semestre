@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\DUDU\\ritmosport-completo\\wwwroot\\assets\\banner-ritmosport.png",
+      "PackagePath": "staticwebassets\\assets\\banner-ritmosport.png"
+    },
+    {
+      "Id": "C:\\Users\\DUDU\\ritmosport-completo\\wwwroot\\style.css",
+      "PackagePath": "staticwebassets\\style.css"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.RitmoSport.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.RitmoSport.props",
+      "PackagePath": "build\\RitmoSport.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.RitmoSport.props",
+      "PackagePath": "buildMultiTargeting\\RitmoSport.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.RitmoSport.props",
+      "PackagePath": "buildTransitive\\RitmoSport.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

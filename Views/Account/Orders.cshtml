@@ -1,0 +1,67 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Meus Pedidos";
+    ViewData["BodyClass"] = "admin-body";
+}
+
+<nav class="admin-nav">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a class="brand" asp-controller="Home" asp-action="Index">RITMO<span>SPORT</span> <small>· MEUS PEDIDOS</small></a>
+    <div class="d-flex gap-2">
+      <a asp-controller="Home" asp-action="Index" class="btn btn-outline-dark btn-sm">Voltar à loja ↗</a>
+      <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+        <button type="submit" class="btn btn-dark btn-sm">Sair</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<main class="container admin-main">
+  <div class="admin-heading">
+    <div>
+      <span class="eyebrow dark">HISTÓRICO DE COMPRAS</span>
+      <h1>MEUS <em>PEDIDOS.</em></h1>
+      <p>Acompanhe seus pedidos realizados na RitmoSport.</p>
+    </div>
+  </div>
+
+  @if (!Model.Any())
+  {
+    <section class="admin-card text-center py-5">
+      <p class="text-muted mb-3">Você ainda não realizou nenhum pedido.</p>
+      <a asp-controller="Home" asp-action="Index" class="btn btn-primary">EXPLORAR PRODUTOS</a>
+    </section>
+  }
+  else
+  {
+    <div class="row g-4">
+      @foreach (var order in Model)
+      {
+        <div class="col-12">
+          <section class="admin-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 border-bottom pb-3 mb-3">
+              <div>
+                <strong>Pedido #@order.Id</strong>
+                <small class="text-muted ms-2">@order.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</small>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="badge bg-dark">@order.Status</span>
+                <strong class="fs-5">R$ @order.Total.ToString("N2")</strong>
+              </div>
+            </div>
+            <p class="small text-muted mb-2"><strong>Entrega:</strong> @order.ShippingAddress</p>
+            <ul class="list-group list-group-flush">
+              @foreach (var item in order.Items)
+              {
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                  <span>@item.Quantity x @item.ProductName</span>
+                  <span>R$ @((item.UnitPrice * item.Quantity).ToString("N2"))</span>
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
+      }
+    </div>
+  }
+</main>

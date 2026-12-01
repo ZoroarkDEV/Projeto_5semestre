@@ -1,0 +1,47 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Entrar";
+    ViewData["BodyClass"] = "login-page";
+}
+
+<div class="login-art">
+  <a class="brand" asp-controller="Home" asp-action="Index">RITMO<span>SPORT</span></a>
+  <div>
+    <span class="eyebrow">ACESSO À LOJA E PAINEL</span>
+    <h1>ENTRE NO<br>SEU <em>RITMO.</em></h1>
+    <p>Clientes acompanham seus pedidos e administradores gerenciam todo o catálogo em tempo real.</p>
+  </div>
+  <small>RITMOSPORT · ÁREA DE ACESSO</small>
+</div>
+
+<div class="login-form-wrap">
+  <a asp-controller="Home" asp-action="Index" class="back-link">← Voltar para a loja</a>
+
+  <form asp-action="Login" method="post" class="login-form">
+    <input type="hidden" asp-for="ReturnUrl" />
+    <span class="eyebrow dark">BEM-VINDO DE VOLTA</span>
+    <h2>Entrar na conta</h2>
+    <p>Acesse com seu e-mail e senha.</p>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger small mt-2"></div>
+
+    <label asp-for="Email" class="form-label mt-3">E-mail</label>
+    <input asp-for="Email" class="form-control" placeholder="seu@email.com" />
+    <span asp-validation-for="Email" class="text-danger small"></span>
+
+    <label asp-for="Password" class="form-label mt-3">Senha</label>
+    <input asp-for="Password" class="form-control" placeholder="Sua senha" />
+    <span asp-validation-for="Password" class="text-danger small"></span>
+
+    <button type="submit" class="btn btn-primary w-100 mt-4">ENTRAR</button>
+
+    <div class="text-center mt-3">
+      <small>Ainda não tem conta? <a asp-action="Register" class="fw-bold text-dark">Cadastre-se como cliente</a></small>
+    </div>
+
+    <div class="demo-login">
+      <b>Acesso Admin:</b> admin@ritmosport.com / 123456<br>
+      <b>Acesso Cliente:</b> cliente@ritmosport.com / 123456
+    </div>
+  </form>
+</div>

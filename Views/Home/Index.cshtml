@@ -1,0 +1,243 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Vista seu ritmo";
+    var selectedCategory = ViewBag.SelectedCategory as string ?? "Todos";
+    var searchTerm = ViewBag.SearchTerm as string ?? "";
+    var categories = new[] { "Todos", "Camisetas", "Shorts", "Leggings", "Jaquetas", "Acessórios" };
+}
+
+<div class="top-strip">FRETE GRÁTIS ACIMA DE R$ 199 <span>•</span> 3X SEM JUROS EM TODO O SITE</div>
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+  <div class="container py-2">
+    <a class="navbar-brand brand" asp-controller="Home" asp-action="Index">RITMO<span>SPORT</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <form asp-controller="Home" asp-action="Index" method="get" class="search-wrap mx-lg-auto my-3 my-lg-0">
+        <input type="hidden" name="category" value="@selectedCategory" />
+        <input name="search" value="@searchTerm" class="form-control" placeholder="Buscar produto...">
+        <span>⌕</span>
+      </form>
+      <div class="d-flex gap-2 align-items-center ms-lg-auto flex-wrap">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+          @if (User.IsInRole("Admin"))
+          {
+            <a class="nav-link staff-link" asp-controller="Admin" asp-action="Index">Painel Admin</a>
+          }
+          else
+          {
+            <a class="nav-link staff-link" asp-controller="Account" asp-action="Orders">Meus Pedidos</a>
+          }
+          <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-dark btn-sm">Sair (@User.Identity.Name?.Split(' ')[0])</button>
+          </form>
+        }
+        else
+        {
+          <a class="nav-link staff-link" asp-controller="Account" asp-action="Login">Entrar</a>
+          <a class="nav-link staff-link" asp-controller="Account" asp-action="Register">Criar conta</a>
+        }
+        <button class="btn cart-button" data-bs-toggle="offcanvas" data-bs-target="#cartPanel">
+          Sacola <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">PERFORMANCE • CONFORTO • ESTILO</span>
+      <h1>VISTA SEU<br><em>RITMO.</em></h1>
+      <p>Roupas técnicas para correr, treinar e superar seus limites. Seu próximo recorde começa aqui.</p>
+      <a href="#produtos" class="btn btn-primary btn-lg px-4">EXPLORAR COLEÇÃO <span>↗</span></a>
+      <div class="hero-note"><b>@Model.Count.ToString("D2")</b><span>PRODUTOS NA VITRINE</span></div>
+    </div>
+    <div class="hero-photo" role="img" aria-label="Atletas treinando ao ar livre"></div>
+  </div>
+</header>
+
+<section class="benefits">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="benefit"><b>↗</b><div><strong>ENVIO RÁPIDO</strong><small>Para todo o Brasil</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="benefit"><b>↺</b><div><strong>TROCA FÁCIL</strong><small>Em até 30 dias</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="benefit"><b>▤</b><div><strong>3X SEM JUROS</strong><small>No cartão de crédito</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="benefit"><b>✓</b><div><strong>COMPRA SEGURA</strong><small>Seus dados protegidos</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<main id="produtos" class="container product-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow dark">ESCOLHA SEU PRÓXIMO PASSO</span>
+      <h2>FEITO PARA <em>IR MAIS LONGE.</em></h2>
+    </div>
+    <span id="productTotal" class="result-count">@Model.Count.ToString("D2") PRODUTOS</span>
+  </div>
+
+  <div class="filter-row" id="filters">
+    @foreach (var cat in categories)
+    {
+      var activeClass = selectedCategory == cat ? "filter active" : "filter";
+      <a class="@activeClass text-decoration-none" asp-controller="Home" asp-action="Index" asp-route-category="@cat" asp-route-search="@searchTerm">@cat</a>
+    }
+  </div>
+
+  @if (!Model.Any())
+  {
+    <div class="text-center py-5">
+      <p class="text-muted mb-3">Nenhum produto encontrado para essa busca.</p>
+      <a asp-controller="Home" asp-action="Index" class="btn btn-outline-dark btn-sm">Ver todos os produtos</a>
+    </div>
+  }
+  else
+  {
+    <div class="row g-4" id="productGrid">
+      @foreach (var product in Model)
+      {
+        var imgSrc = string.IsNullOrWhiteSpace(product.ImageUrl) ? "/assets/banner-ritmosport.png" : product.ImageUrl;
+        <div class="col-sm-6 col-lg-4">
+          <article class="product-card h-100 d-flex flex-column">
+            <div class="product-image">
+              @if (!string.IsNullOrWhiteSpace(product.Badge))
+              {
+                <span class="product-badge">@product.Badge</span>
+              }
+              <img src="@imgSrc" alt="@product.Name" onerror="this.onerror=null;this.src='/assets/banner-ritmosport.png';">
+            </div>
+            <div class="product-info d-flex flex-column flex-grow-1">
+              <span class="product-category">@product.Category</span>
+              <h3>@product.Name</h3>
+              <p class="flex-grow-1">@product.Description</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto">
+                <div>
+                  <strong class="price">R$ @product.Price.ToString("N2")</strong>
+                  <small class="d-block text-muted">3x de R$ @((product.Price / 3).ToString("N2"))</small>
+                </div>
+                <button type="button" class="btn btn-dark btn-sm add-to-cart" data-id="@product.Id">Adicionar +</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  }
+</main>
+
+<section class="manifesto">
+  <div class="container">
+    <span class="eyebrow">NOSSO MOVIMENTO</span>
+    <h2>O LIMITE É SÓ<br>O <em>COMEÇO.</em></h2>
+    <p>Equipamentos pensados para acompanhar cada repetição, cada quilômetro e cada conquista.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row gy-4 align-items-start">
+      <div class="col-lg-5"><a class="brand footer-brand" href="#">RITMO<span>SPORT</span></a><p>Moda esportiva para quem leva o treino a sério.</p></div>
+      <div class="col-6 col-lg-3"><strong>ATENDIMENTO</strong><p>Seg a sex, 9h às 18h<br>contato@ritmosport.com</p></div>
+      <div class="col-6 col-lg-4"><strong>LOJA</strong><p>Av. Paulista, 1000 · São Paulo, SP<br><a asp-controller="Account" asp-action="Login">Área do funcionário / Cliente</a></p></div>
+    </div>
+    <div class="copyright">© 2026 RitmoSport. Preços e disponibilidade sujeitos a alteração.</div>
+  </div>
+</footer>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">SUA SACOLA</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="cartItems" class="flex-grow-1"></div>
+    <div class="cart-summary mt-3">
+      <div class="d-flex justify-content-between mb-3">
+        <b>Total</b>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+      <form asp-controller="Cart" asp-action="Checkout" method="post">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+          <div class="mb-2">
+            <label class="form-label small mb-1">Endereço de entrega (opcional se já cadastrado)</label>
+            <input name="shippingAddress" class="form-control form-control-sm" placeholder="Rua, número, bairro, cidade">
+          </div>
+        }
+        <button type="submit" class="btn btn-primary w-100" id="checkoutBtn">
+          @(User.Identity?.IsAuthenticated == true ? "FINALIZAR PEDIDO" : "ENTRAR E FINALIZAR PEDIDO")
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast"><div class="toast-body" id="toastText">Produto adicionado à sacola.</div></div>
+</div>
+
+@section Scripts {
+<script>
+  const formatBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  async function refreshCart() {
+    const res = await fetch('/Cart/GetCart');
+    const data = await res.json();
+    renderCart(data);
+  }
+
+  function renderCart(data) {
+    document.getElementById('cartCount').textContent = data.count;
+    document.getElementById('cartTotal').textContent = formatBRL(data.total);
+    const container = document.getElementById('cartItems');
+
+    if (!data.items || data.items.length === 0) {
+      container.innerHTML = '<p class="text-muted text-center py-4">Sua sacola está vazia.</p>';
+      document.getElementById('checkoutBtn').disabled = true;
+      return;
+    }
+
+    document.getElementById('checkoutBtn').disabled = false;
+    container.innerHTML = data.items.map(item => `
+      <div class="d-flex gap-3 align-items-center border-bottom py-3">
+        <img src="${item.imageUrl || '/assets/product-shirt.jpg'}" alt="${item.productName}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;">
+        <div class="flex-grow-1">
+          <strong class="d-block small">${item.productName}</strong>
+          <small class="text-muted">${formatBRL(item.unitPrice)}</small>
+          <div class="d-flex align-items-center gap-2 mt-1">
+            <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="updateQty(${item.productId}, -1)">-</button>
+            <span class="small fw-bold">${item.quantity}</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="updateQty(${item.productId}, 1)">+</button>
+            <button type="button" class="btn btn-link text-danger btn-sm p-0 ms-auto" onclick="removeItem(${item.productId})">Remover</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function updateQty(productId, delta) {
+    const res = await fetch(`/Cart/UpdateQuantity?productId=${productId}&delta=${delta}`, { method: 'POST' });
+    renderCart(await res.json());
+  }
+
+  async function removeItem(productId) {
+    const res = await fetch(`/Cart/Remove?productId=${productId}`, { method: 'POST' });
+    renderCart(await res.json());
+  }
+
+  document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      const res = await fetch(`/Cart/Add?productId=${id}`, { method: 'POST' });
+      const data = await res.json();
+      renderCart(data);
+      document.getElementById('toastText').textContent = data.message || 'Produto adicionado à sacola.';
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast')).show();
+    });
+  });
+
+  refreshCart();
+</script>
+}

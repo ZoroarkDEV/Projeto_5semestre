@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "Hash": "qPjK4Rport4JzTS/tCuqaFxUphfi6nNLAvn2IH79+IY=",
+  "Source": "RitmoSport",
+  "BasePath": "_content/RitmoSport",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "RitmoSport\\wwwroot",
+      "Source": "RitmoSport",
+      "ContentRoot": "C:\\Users\\DUDU\\ritmosport-completo\\wwwroot\\",
+      "BasePath": "_content/RitmoSport",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\DUDU\\ritmosport-completo\\wwwroot\\assets\\banner-ritmosport.png",
+      "SourceId": "RitmoSport",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\DUDU\\ritmosport-completo\\wwwroot\\",
+      "BasePath": "_content/RitmoSport",
+      "RelativePath": "assets/banner-ritmosport.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\assets\\banner-ritmosport.png"
+    },
+    {
+      "Identity": "C:\\Users\\DUDU\\ritmosport-completo\\wwwroot\\style.css",
+      "SourceId": "RitmoSport",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\DUDU\\ritmosport-completo\\wwwroot\\",
+      "BasePath": "_content/RitmoSport",
+      "RelativePath": "style.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\style.css"
+    }
+  ]
+}

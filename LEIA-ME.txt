@@ -1,0 +1,24 @@
+# RitmoSport — projeto completo
+
+## Como executar
+1. Extraia o arquivo ZIP.
+2. Abra a pasta `ritmosport-completo` no Visual Studio Code.
+3. Abra `index.html` no navegador. Recomendado: extensão Live Server.
+4. Para administrar, clique em **Área do funcionário**.
+
+## Acesso de demonstração
+- E-mail: admin@ritmosport.com
+- Senha: 123456
+
+## Funcionalidades
+- Vitrine responsiva com pesquisa e filtros por categoria.
+- Carrinho demonstrativo com quantidade e total.
+- Login de funcionário para demonstração.
+- Painel com cadastro, edição e exclusão de produtos.
+- Persistência dos produtos em `localStorage`.
+
+## Fotos
+O banner principal está em `assets/banner-ritmosport.png`. As fotos dos produtos usam links públicos do Unsplash e precisam de internet para carregar. É possível trocar qualquer foto pelo painel usando uma URL pública.
+
+## Importante
+Este é um projeto front-end para estudo/demonstração. O login é apenas demonstrativo, os dados ficam no navegador e o checkout não processa pagamentos. Para produção, será necessário backend, banco de dados, autenticação segura e integração com pagamento.
